@@ -527,7 +527,7 @@ function paintList(el,html){
 function refresh(){if(view==="board")renderBoard();else if(view==="home")renderTop3();else if(view==="tv")renderTV()}
 
 /* ---------- home ---------- */
-const CARDS=[["quiz","ควิซ 3 หัวใจ","12 ข้อ ตอบถูกติดกันคะแนนคูณ คำที่ยังไม่แม่นจะถูกถามบ่อยขึ้น"],["flash","บัตรคำ","พลิกการ์ดดูความหมายไทย อังกฤษ และประโยคตัวอย่าง"],["match","จับคู่ไว","จับคู่คำศัพท์กับความหมายให้เร็วที่สุด"],["spell","สะกดคำ","อ่านความหมาย แล้วพิมพ์คำศัพท์เอง"],["board","ตารางอันดับ","อันดับสดของทั้งห้อง และจอใหญ่สำหรับทีวีในห้องเรียน"],["list","คลังคำ","ดูทุกคำ ค้นหา และหมายเหตุที่ตรวจแก้แล้ว"]];
+const CARDS=[["quiz","ควิซ 3 หัวใจ","12 ข้อ ตอบถูกติดกันคะแนนคูณ คำที่ยังไม่แม่นจะถูกถามบ่อยขึ้น"],["flash","บัตรคำ","พลิกการ์ดดูความหมายไทย อังกฤษ และประโยคตัวอย่าง"],["match","จับคู่ไว","จับคู่คำศัพท์กับความหมายให้เร็วที่สุด"],["spell","สะกดคำ","อ่านความหมาย แล้วพิมพ์คำศัพท์เอง"],["board","ตารางอันดับ","อันดับสดของทั้งห้อง"],["list","คลังคำ","ดูทุกคำ ค้นหา และหมายเหตุที่ตรวจแก้แล้ว"]];
 function home(){
   stop();view="home";
   const p=P(),Pl=pool(),N=Pl.length;
@@ -788,7 +788,7 @@ let bTab="room",bMetric="b",PIN=null;
 try{PIN=sessionStorage.getItem("vq-pin")}catch(e){}
 function boardView(){
   stop();view="board";
-  app.innerHTML=`<section class="panel"><div class="row"><h2 class="grow" style="min-width:8.5em">ตารางอันดับ</h2>${ONLINE?'<button class="btn2" id="tvb">จอใหญ่ (ทีวี)</button>':""}<button class="ghost" id="h">หน้าแรก</button></div>
+  app.innerHTML=`<section class="panel"><div class="row"><h2 class="grow" style="min-width:8.5em">ตารางอันดับ</h2>${ONLINE?'<button class="btn2" id="tvb">อันดับทั้งหมด</button>':""}<button class="ghost" id="h">หน้าแรก</button></div>
    <div class="seg" role="tablist"><button role="tab" data-tab="room">ทั้งห้อง</button><button role="tab" data-tab="local">ในเครื่องนี้</button></div>
    <div class="seg"><button data-m="b">คะแนนภารกิจสูงสุด</button><button data-m="x">XP สะสม</button></div>
    <p id="bnote" class="small muted" style="margin:8px 2px 0"></p><ol class="lb" id="blist"></ol></section>
@@ -855,7 +855,7 @@ function tvView(){
    <div class="tvhead"><div class="grow"><p class="kick">Vocab Quest Station · ตารางอันดับสด</p><h1 style="margin:0">อันดับทั้งห้อง</h1><p class="small muted" id="tvnote" style="margin:6px 0 0"></p></div>
    <div class="join"><div id="qr" class="qr" aria-hidden="true"></div><div>เข้าเล่นที่<b>${esc(link.replace(/^https?:\/\//,"").replace(/\/$/,""))}</b></div></div></div>
    <div class="podium" id="pod"></div><ol class="lb tvlist" id="tvl"></ol>
-   <div class="row center" style="margin-top:18px"><button class="ghost" id="fs">เต็มจอ</button><button class="ghost" id="tvx">ออกจากจอใหญ่</button></div></section>`;
+   <div class="row center" style="margin-top:18px"><button class="ghost" id="fs">เต็มจอ</button><button class="ghost" id="tvx">กลับ</button></div></section>`;
   $("#fs").onclick=()=>{try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}};
   $("#tvx").onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}history.replaceState(null,"",location.pathname+location.search);boardView()};
   if(/^https:/.test(link))loadQR().then(Q=>{const el=$("#qr");if(!Q||!el)return;try{new Q(el,{text:link,width:132,height:132,colorDark:"#0d131a",colorLight:"#ffffff",correctLevel:Q.CorrectLevel.M});el.classList.add("on")}catch(e){}});
